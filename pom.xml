@@ -20,11 +20,11 @@
     <description>Multi-module fraud detection system</description>
 
     <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
-        <spring.boot.maven.plugin.version>4.0.6</spring.boot.maven.plugin.version>
-        <spring.boot.dependencies.version>4.0.6</spring.boot.dependencies.version>
+        <project.build.sourceEncoding>${project.build.sourceEncoding}</project.build.sourceEncoding>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <spring.boot.maven.plugin.version>${spring-boot.version}</spring.boot.maven.plugin.version>
+        <spring.boot.dependencies.version>${spring-boot.version}</spring.boot.dependencies.version>
     </properties>
 
     <dependencyManagement>

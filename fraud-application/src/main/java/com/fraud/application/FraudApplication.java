@@ -2,14 +2,18 @@ package com.fraud.application;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.data.mongodb.config.EnableMongoAuditing;
+import java.util.Map;
 
 @SpringBootApplication
-@EnableMongoAuditing
 public class FraudApplication {
     
     public static void main(String[] args) {
-        SpringApplication.run(FraudApplication.class, args);
+        SpringApplication app = new SpringApplication(FraudApplication.class);
+        app.setDefaultProperties(Map.of(
+                "spring.application.name", "fraud-application",
+                "spring.config.name", "credentials",
+                "spring.config.location", "optional:file:./,optional:file:../"));
+        app.run(args);
     }
     
 }
