@@ -7,6 +7,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.config.AbstractMongoClientConfiguration;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 
+import java.util.Collection;
+import java.util.List;
+
 @Configuration
 @EnableMongoAuditing
 @EnableConfigurationProperties(MongoDbProperties.class)
@@ -26,5 +29,15 @@ public class MongoConfig extends AbstractMongoClientConfiguration {
     @Override
     protected void configureClientSettings(MongoClientSettings.Builder builder){
         builder.applyConnectionString(new ConnectionString(mongoDbProperties.uri()));
+    }
+
+    @Override
+    protected boolean autoIndexCreation() {
+        return true;
+    }
+
+    @Override
+    protected Collection<String> getMappingBasePackages() {
+        return List.of("com.fraud.domain.entities");
     }
 }
