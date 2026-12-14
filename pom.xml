@@ -25,7 +25,8 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <spring.boot.maven.plugin.version>${spring-boot.version}</spring.boot.maven.plugin.version>
         <spring.boot.dependencies.version>${spring-boot.version}</spring.boot.dependencies.version>
-        <image>zaysolution/${project.artifactId}:${project.version}</image>
+<!--        <image>zaysolution/${project.artifactId}:${project.version}</image>-->
+        <image>750471054058.dkr.ecr.us-east-2.amazonaws.com/fraud</image>
         <jib.skip>true</jib.skip>
     </properties>
 
