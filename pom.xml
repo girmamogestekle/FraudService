@@ -25,8 +25,9 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <spring.boot.maven.plugin.version>${spring-boot.version}</spring.boot.maven.plugin.version>
         <spring.boot.dependencies.version>${spring-boot.version}</spring.boot.dependencies.version>
+<!--        to push image to Docker Hub-->
 <!--        <image>zaysolution/${project.artifactId}:${project.version}</image>-->
-        <image>750471054058.dkr.ecr.us-east-2.amazonaws.com/fraud:${project.artifactId}:${project.version}</image>
+        <image>750471054058.dkr.ecr.us-east-2.amazonaws.com/fraud</image>
         <jib.skip>true</jib.skip>
     </properties>
 
@@ -74,6 +75,7 @@
                                 <to>
                                     <tags>
                                         <tag>latest</tag>
+                                        <tag>${project.version}</tag>
                                     </tags>
                                 </to>
                                 <skip>${jib.skip}</skip>
