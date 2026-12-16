@@ -61,7 +61,47 @@ Windows (PowerShell):
 ```powershell
 .\mvnw.cmd test
 ```
+### Initialize MongoDB Sample Data
 
+The seed script provides sample fraud records for local development
+and testing.
+
+Ensure that MongoDB is running before executing the script.
+
+#### Using a Local MongoDB Instance
+
+From the project root, execute:
+
+```bash
+mongosh "mongodb://localhost:27017/fraud-detection" \
+  --file scripts/mongodb/seed-frauds.js
+```
+
+#### Using Docker
+
+If MongoDB is running in a Docker container named
+`fraud_detection_mongodb`, execute:
+
+```bash
+docker exec -i fraud_detection_mongodb \
+  mongosh --quiet fraud-detection \
+  < scripts/mongodb/seed-frauds.js
+```
+
+Replace the container name or connection details if your local
+configuration differs.
+
+#### Sample Records
+
+| Customer ID | Fraud Status |
+|---|---|
+| 1001 | true |
+| 1002 | false |
+
+The script is idempotent: repeated sequential execution does not
+create duplicate records or overwrite existing records.
+
+The sample data is intended for local development and testing only.
 ### Run the Application
 
 After successfully building the project, execute:
